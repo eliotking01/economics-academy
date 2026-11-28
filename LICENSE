@@ -1,0 +1,30 @@
+Economics Academy (economicsacademy.co.uk)
+Copyright (c) 2025-2026 Eliot King. All rights reserved.
+
+The revision notes, practice questions, flashcards, glossary, diagrams,
+images and page text in this repository, and the code written for the
+site, are the copyright of Eliot King. None of it is licensed for reuse:
+being able to read it here does not give permission to copy, adapt or
+redistribute it. To ask about using any of it, use the contact page at
+https://economicsacademy.co.uk/contact.html.
+
+Not covered by the notice above, and still under their own terms:
+
+- The past exam papers and mark schemes in past-papers/, and the exam
+  questions reproduced in the past-paper question bank, are the copyright
+  of their exam boards (Pearson Edexcel, AQA and OCR).
+
+- Parts of css/main.css descend from the "Dopetrope" template by HTML5 UP
+  (html5up.net, @ajlkn), used under the Creative Commons Attribution 3.0
+  Unported licence. Licence text: docs/licences/html5up-dopetrope-CC-BY-3.0.txt
+
+- The Merriweather and Source Sans Pro fonts in webfonts/ are under the SIL
+  Open Font License 1.1: webfonts/OFL-merriweather.txt and
+  webfonts/OFL-sourcesanspro.txt.
+
+- Font Awesome Free 5.15.4 (css/fontawesome-all.min.css and
+  webfonts/fa-solid-900.woff2), subset: icons CC BY 4.0, font SIL OFL 1.1,
+  code MIT, as the stylesheet's header states.
+
+- KaTeX 0.16.11 (scripts/vendor/katex.min.js and css/vendor/katex/), MIT
+  licence. Licence text: docs/licences/katex-0.16.11-MIT.txt

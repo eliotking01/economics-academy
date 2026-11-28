@@ -58,7 +58,7 @@ only HTML in the repo that may be edited by hand, along with the five
 | `CLAUDE.md` | The rules Claude loads at the start of every session. 144 lines; it was 599 until 2026-08-20. |
 | `README.md` | Half a page, shown on the GitHub page: what the site is, that `main` publishes, the two commands, the four files to read first. |
 | `requirements.txt` | Names one Python package, `pdfplumber`, needed by `scripts/extract_aqa_questions.py`. **Still needed** the next time an AQA series is added — AQA prints question numbers in boxed margin cells that PDFKit returns detached from their questions, so that one extractor reads by coordinates instead. |
-| `LICENSE.txt` | The Creative Commons Attribution 3.0 text inherited from the HTML5 UP "Dopetrope" template the CSS descended from. No longer published, kept for the record; the credit CCA 3.0 actually asks for is in `_archive/README.txt`. |
+| `LICENSE` | The copyright notice GitHub shows: the site's content and code are © Eliot King, all rights reserved, and it lists the third-party parts that keep their own terms (the exam boards' papers, the Dopetrope CSS, the fonts, Font Awesome, KaTeX). Not published. Until 2026-11-28 the root held `LICENSE.txt`, the Dopetrope template's CC BY 3.0 text, which made GitHub label the whole repo CC BY 3.0; that text is now `docs/licences/html5up-dopetrope-CC-BY-3.0.txt`, beside KaTeX's MIT licence. The credit CC BY 3.0 actually asks for is the header comment in `css/main.css`. |
 
 ---
 
@@ -108,7 +108,7 @@ inside it.
 | Folder | Files | What it is | Matters? |
 | --- | ---: | --- | --- |
 | `scripts/` | ~50 | The 8 builders (`build.py` runs them all), ~17 checkers and the shared helpers. The machinery. | **Yes** — without it nothing can be rebuilt |
-| `templates/` | 2 | The menu and footer, written once and stamped into all 463 pages at build time. **Not fetched by the browser** and no longer published — but ten scripts read it, so **deleting it means the navigation can never be changed again.** | **Yes** |
+| `templates/` | 2 | The menu and footer, written once and stamped into every page at build time. **Not fetched by the browser** and no longer published — but ten scripts read it, so **deleting it means the navigation can never be changed again.** | **Yes** |
 | `docs/` | 51 | The known-errors logs, reference guides and the eleven-phase audit; the finished build logs moved to `_archive/` on 2026-08-26 | Yes, as reference |
 | `.github/` | 1 | Tells GitHub to run every check automatically on each push | Yes, quietly |
 | `.claude/` | 4 | Claude's settings, the generated-file hook, and the `/verify` and `/rebuild-nav` shortcuts | Yes |

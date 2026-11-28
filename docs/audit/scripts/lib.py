@@ -61,7 +61,7 @@ EXCLUDED_PREFIXES = (
 
 EXCLUDED_FILES = {
     "CLAUDE.md",
-    "LICENSE.txt",
+    "LICENSE",
     # Nested CLAUDE.md in PUBLISHED directories. The other six live in
     # directories already covered by EXCLUDED_PREFIXES.
     "revision-notes/CLAUDE.md",

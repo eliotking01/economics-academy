@@ -57,12 +57,16 @@ exclude:
   #                page load - that stopped at Wave 4.10 - so there is no reason
   #                to serve them. Ten scripts read them from the filesystem,
   #                which `exclude` does not affect.
-  #   LICENSE.txt  the Creative Commons Attribution 3.0 text inherited from the
-  #                HTML5 UP "Dopetrope" template. CCA 3.0 asks for a CREDIT, not
-  #                for the licence text to be hosted; that credit is in
-  #                _archive/README.txt and _archive/README.md.
+  #   LICENSE      the repo's copyright notice (2026-11-28). It replaced the
+  #                root LICENSE.txt - the Creative Commons Attribution 3.0 text
+  #                inherited from the HTML5 UP "Dopetrope" template, which made
+  #                GitHub label the whole repo CC BY 3.0 - and that text now
+  #                lives in docs/licences/. CCA 3.0 asks for a CREDIT, not for
+  #                the licence text to be hosted; the credit is the header
+  #                comment in css/main.css. A notice for GitHub readers, not a
+  #                page: never served.
   - templates/
-  - LICENSE.txt
+  - LICENSE
 
   - CLAUDE.md
   # The nested CLAUDE.md files. Six of the eight sit in directories already
