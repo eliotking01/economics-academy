@@ -1,7 +1,6 @@
 # Owner To-Do — things only Eliot can do
 
-**Do next: 4 items. Soon, before the spring term: 6 items. Waiting on your
-keep or drop: 3 items.**
+**Do next: 4 items. Soon, before the spring term: 8 items.**
 **The most important: Request indexing on the ten AQA notes pages Google
 still reports as `noindex`** — the tag came off in August and Google has not
 been back since May–July, so ten real pages are out of the index for a
@@ -103,24 +102,29 @@ decisions waiting in those logs; it does not repeat them.
       not say which. The inspection's "Google-selected canonical" line will.
       (`seo/23-health-check-2026-11-27.md` §2, the `pdfs.xml` decision.)
 
-## Waiting on your keep or drop (asked 2026-11-28)
-
-Unchanged since before the health check; reply keep (and it moves up) or drop.
-
 - [ ] **A Lessonspace screenshot for the tutoring page — 10 minutes.** One
       image of a lesson whiteboard, no student name visible. It shows a
       parent what "online lesson" actually means; no ranking claim. Claude
       Code places it in How It Works with proper sizing and a WebP twin.
-      Not done as of 2026-11-28.
+      Kept by Eliot, 2026-11-28.
 - [ ] **The audit's five held items — their gate has passed.** Wave 3.4,
       4.7, 4.8, PH05-019/020/021 and PH03-049 step 2 were held from
       2026-08-14 on the day-45 Search Console re-measure (D45 — a
       measurement-integrity hold, not a risk hold). That read is done: the
       November read in `seo/23-health-check-2026-11-27.md` §2 answers it.
-      Pick them up, or drop them. The list and its reasoning:
+      Kept by Eliot, 2026-11-28: tell Claude Code to pick them up, one at
+      a time. The list and its reasoning:
       `docs/audit/PROGRESS.md`, the 2026-08-14 handover ("What is left, and
       there is nothing else").
-- [ ] **Expand the seventeen thin pages.** None expanded as of 2026-11-28.
+
+## Content work — your judgement, at your pace
+
+Everything here changes a word a student reads, so each page needs your
+explicit yes and the wording is yours. Claude Code does the markup, the
+rebuild and the checks. All kept on 2026-11-28.
+
+- [ ] **Expand the seventeen thin pages.** None expanded as of 2026-11-28;
+      kept by Eliot the same day.
       Under 500 words in `<main>` against a site median of 741 and
       competitor pages of 1,200–2,000. Twelve are AQA micro, which makes it
       a section-level project rather than seventeen decisions. Per page:
@@ -159,12 +163,6 @@ Unchanged since before the health check; reply keep (and it moves up) or drop.
       `python3 seo/tools/rewrite_notes_meta.py --apply` (refreshes its
       `dateModified`), then `python3 scripts/extract_glossary.py && python3
       scripts/build_glossary.py`.
-
-## Content work — your judgement, at your pace
-
-Everything here changes a word a student reads, so each page needs your
-explicit yes and the wording is yours. Claude Code does the markup, the
-rebuild and the checks. All kept on 2026-11-28.
 
 - [ ] **Place the diagrams.** 72 of the 166 topic pages carry no image or
       inline SVG, and diagram/graph queries are 7–9% of your impressions — the
@@ -375,18 +373,21 @@ Console is then explainable rather than alarming.
   The pass's SERP evidence came from the autocomplete API and a non-Google
   index instead — `seo/21-tutoring-baseline-2026-08-25.md` Part 3.
 
-- **Date to confirm (on or before 2026-11-28) — Eliot searched the two
-  tutor queries** ("a level economics tutor", "online a level economics
-  tutor") in a clean browser profile, reported done in the health check.
-  Replace this line's date with the real one.
+- **Week of 23–28 November 2026 — Eliot searched the two tutor queries**
+  ("a level economics tutor", "online a level economics tutor") in a clean
+  browser profile: **the site is on the first page for both.** Read the
+  next Search Console export's tutoring figures against this week. One
+  person's search is not Search Console's average position, but for
+  scale: in August "online a level economics tutor" averaged position 23
+  (the notes audit's figures, quoted in the dropped Business Profile item).
 
 ## Done — kept only where the DATE matters to a later measurement
 
 - **2026-11-28 — the health check's OWNER-TODO pass, item by item.** Done by
   Eliot: the **Rich Results Test** on the live tutoring URL; the
   **twin-board map** read; the **two tutor queries** searched in a clean
-  profile (date for the Rank-check log still to add); the **About page
-  sentences**. Checked by Claude: `/tutoring.html` and `/about.html` are
+  profile in the week of 23–28 November — first page for both (see the
+  Rank-check log); the **About page sentences**. Checked by Claude: `/tutoring.html` and `/about.html` are
   both indexed (2026-11-26 export), closing the "tutoring SEO pass went
   live" item; **no published page preconnects to Google Fonts** (the 14
   hits the September note counted are all under `_archive/`), and the
