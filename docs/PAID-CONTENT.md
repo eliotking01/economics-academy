@@ -1,8 +1,12 @@
 # Paid content — where it lives and how a buyer gets it
 
-Design note, 2026-11-28 (health check, item 12). **Options and a
-recommendation for Eliot to decide. Nothing is built.** Not legal or tax
-advice: the VAT points below are what the public guidance says, to be
+Design note, 2026-11-28 (health check, item 12). **Research, not a
+decision.** Eliot read it on 2026-11-28 and is deciding later how premium
+content will be delivered, so the recommendation below is an input to that
+decision, not a plan to follow. Nothing is built, and nothing here
+authorises building anything. Before acting on it, re-check the fees and
+the providers' terms, which were current on the date above. Not legal or
+tax advice: the VAT points below are what the public guidance says, to be
 confirmed with an accountant before the first sale.
 
 ## The constraints
@@ -87,7 +91,7 @@ separate application, not this static site. If it is ever wanted, it
 belongs on its own subdomain, with the free site still linking to it with
 a plain link. Start with downloads.
 
-## If A is chosen, the first steps
+## If A is chosen later, the first steps
 
 1. Ask Payhip how it treats UK VAT for a non-registered UK seller.
 2. Create the private repo; move nothing paid into this one.
