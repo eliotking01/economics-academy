@@ -144,8 +144,9 @@ are **carried over and not independently re-verified**, except where stated.
 | **Prettier fails on three files** | Confirmed with `npx prettier@3.9.6 --check`: `css/main.css`, `revision-notes/index.html`, `revision-notes/macro-application/index.html` | main.css is a `box-shadow` list and pre-existing. The two HTML files must NOT simply be formatted — trap 1 |
 | **`404.html` has no canonical and no Open Graph tags** | Confirmed: 0 matches | Defensible for a 404. Listed so it stays a decision |
 | **`.year-header h4` in `css/pages/past-papers-list.css`** | Still present at line 45 while line 196 styles `.year-header h2` | Likely dead. Read the markup before deleting |
-| **Web-font layout shift** | Not re-measured. CLS was 0.078 on a notes page and 0.154 on a questions page | Self-host with `size-adjust`, or preload the woff2 the fold needs |
-| **Past-paper bank payload size** | Added 2026-11-25 (Phase 7). The master `/past-paper-questions/questions.json` went from 877 KB to 1,246 KB (204 KB gzipped) when the 450 MCQs went live; AQA's board payload is 441 KB. Phase 9 (2026-11-26) took the master to 1,526 KB (253 KB gzipped) and AQA's board payload to 721 KB (127 KB gzipped), shipped as measured (`aqa-as-mcq-tags.md` T3 A). Nothing caps either | Decide whether a budget is wanted. If so, measure what the search page actually loads before choosing what to trim or split |
+| **Web-font layout shift** | **Closed 2026-11-28.** Fixed by the health check's B1 (PR #60): the 400 and 700 cuts are preloaded and the two JS-placed elements are positioned by CSS from first paint. Live CLS is 0.000–0.002 on all twelve Lighthouse samples (`seo/23` §C1) | — |
+| **Past-paper bank payload size** | **Closed 2026-11-28.** The health check's B2 (PR #61) gave each section page its own payload, and `scripts/verify_payload_budget.py` now caps every payload class in CI, at about 1.5x its November size. Eliot chose the failing check on 2026-11-27 | When it fails, raise that ceiling in the same commit with a dated reason, or split the payload |
+| **`page_shell.render_head()` still has a MathJax branch** | Added 2026-11-28. Unused since KaTeX replaced MathJax (PR #62); `verify_page_shell.py` check 5 makes MathJax a zero tripwire, so it cannot come back on by accident | Remove it, and rework `page_shell`'s selftest, which exercises it |
 | **OCR A Level Paper 3, June 2023** | **The question paper is missing.** Both PDFs at that path are the mark scheme, byte-identical, md5 `35b8975c…`. Confirmed by Eliot and verified independently; a sweep of all 281 PDFs found no other case | Download H460/03 June 2023 from OCR and save it over the existing filename. No URL, link or sitemap change |
 
 ### Still open — Edexcel B follow-ups
@@ -220,6 +221,62 @@ what changed file by file, how it was verified, and its "things a future
 session needs to know" — is in `_archive/PROGRESS-detail-2026-08.md`,
 verbatim, under the same headings and in the same order.** The blocks here
 are the summary: what shipped, when, which merge.
+
+### Health check, November 2026 (2026-11-27 to 2026-11-28) — LIVE, MERGED 2026-11-28 AS PRs #60–#64 (`b933d81a`, `962e213c`, `be7e0c65`, `92a775bf`, `dc779e2d`)
+
+The report is `seo/23-health-check-2026-11-27.md`, phase by phase. Item 6's
+proposal is `seo/24-generated-titles-proposal.md`. Each item was one commit,
+and Eliot approved each phase at its gate. All five PRs went in as merge
+commits, with CI green on each one.
+
+- **A: measure (#60).** A live Lighthouse re-run of 12 pages, the November
+  Search Console read, and a map of the bank's payload by page type (§1–§3).
+  The map found three regressions: about 0.045 CLS on every page (the
+  mobile-nav lift), 0.15 on `/revision-notes/`, and 0.26 on the Edexcel B
+  glossary.
+- **B1: layout shifts (#60, `fe6cf996`).** The "Menu" row and the glossary
+  search form are now placed by CSS under `(scripting: enabled)` from the
+  first paint, and the 400 and 700 cuts are preloaded on all 812 pages.
+  Nothing changes with JS off.
+- **B2: the bank's payloads (#61).** Each of the ten section pages loads its
+  own `questions.json`, with gzip down 44–79% (`6b1f4f0f`).
+  `scripts/verify_payload_budget.py` puts a gzip ceiling on each class of
+  payload, about 1.5x the November size, and fails CI on a step change
+  (Eliot's option 3, `90c021d6`).
+- **B3: KaTeX (#62, `bcbf7e41`).** The notes pages' maths is now
+  pre-rendered at build time with the vendored KaTeX 0.16.11, and MathJax and
+  jsDelivr are gone; the site loads nothing from any third-party CDN.
+  `glossary-data/terms.json` is byte-identical, and there are 0 visible-text
+  differences across 279 pages.
+- **C: titles (#64, `5fc244b1`).** The 493 bank and practice topic titles
+  come from `scripts/serp_titles.py`: the notes' display name and board, plus
+  the first of four rungs that fits 600px in 20px Arial. 442 fit; 51 run a
+  little over, which Eliot chose to accept. `verify_seo.py` check 24 pins the
+  rule, and `pageTitle` is gone from `questions-data/`. Item 7, the Open
+  Graph image, is waiting for Eliot's artwork (OWNER-TODO).
+- **D: housekeeping (#62, #63).**
+  - Docs: the drifted page counts are gone from the docs, and CLAUDE.md now
+    says the tooling needs Python 3.12.
+  - Privacy page: no longer mentions Google Fonts, jsDelivr or "Stripe
+    scripts", and is dated 28 November 2026.
+  - `OWNER-TODO.md`: rebuilt with Eliot item by item.
+  - Branches: the 25 merged branches are deleted, plus
+    `seo/generated-titles` after the merge.
+  - Licence: the root CC BY 3.0 licence became an all-rights-reserved
+    `LICENSE`, excluded from publishing. The Dopetrope and KaTeX licences
+    moved to `docs/licences/`.
+  - Paid content: `docs/PAID-CONTENT.md` is filed as research; no decision
+    yet.
+- **After the merges: live Lighthouse (2026-11-28, `seo/23` §C1).**
+  - CLS is 0.000–0.002 on all twelve pages.
+  - The notes hub went from 93 to 100 and the Edexcel B glossary from 86 to
+    99.
+  - The notes pages lost about 200 KB and all of their TBT.
+  - Simulated LCP rose by up to 255 ms but is still "good". It is traced to
+    the simulator counting B1's early font requests, a likely cause rather
+    than a proven one, and Chrome's own LCP shows no consistent change.
+- **Left open:** `page_shell.render_head()`'s unused MathJax branch, under
+  "Still open — housekeeping".
 
 ### All-boards parity — Phase 9, AQA AS Section A MCQs (2026-11-25 to 2026-11-26) — LIVE, MERGED 2026-11-26 AS PR #58 (`1dadc8c2`, branch `feature/aqa-as-mcqs`)
 

@@ -415,3 +415,60 @@ places KaTeX's two fonts, discovered early from the stylesheet, before first
 paint; MathJax's fonts were only requested after its script ran, after first
 paint, so they never counted. Kept as built; the live re-run after deploy is
 the check that matters.
+
+# After the merges
+
+## C1. Live Lighthouse re-run (28 November 2026)
+
+`python3 seo/tools/run_lighthouse.py --out seo/lh-live-2026-11-28`, after
+PRs #60–#64 merged and Pages built `dc779e2d`. The method is identical to
+§1: the same 12 pages, three runs each, medians, Lighthouse 12.8.2,
+headless Chrome 158. The before figures are §1's, from 27 November.
+
+| Page | Score | LCP | CLS | TBT | Bytes |
+| --- | --- | --- | --- | --- | --- |
+| homepage | 100 | 1.21 → 1.39 s | 0.045 → 0.001 | 0 ms | 190 KB |
+| section-hub (`/revision-notes/`) | **93 → 100** | 1.35 → 1.37 s | **0.153 → 0.000** | 0 ms | 137 → 138 KB |
+| notes-topic | 98 → 100 | 1.28 → 1.38 s | 0.048 → 0.002 | **151 → 0 ms** | **556 → 353 KB** |
+| practice-questions | 100 | 1.23 → 1.37 s | 0.044 → 0.000 | 0 ms | 299 → 300 KB |
+| past-paper-questions (topic) | 100 | 1.23 → 1.41 s | 0.048 → 0.000 | 0 ms | 168 → 169 KB |
+| flashcards | 100 | 1.25 → 1.38 s | 0.048 → 0.000 | 0 ms | 196 → 197 KB |
+| ppq-board-hub (`/edexcel/`) | 99 | 1.23 → 1.42 s | 0.044 → 0.001 | 111 ms | 261 → 262 KB |
+| tutoring | 98 | 2.02 → 2.28 s | 0.070 → 0.000 | 0 → 32 ms | 230 KB |
+| ppq-aqa-micro | 97 → 98 | 1.81 → 1.96 s | 0.045 → 0.000 | 153 → 100 ms | **395 → 339 KB** |
+| ppq-edexcel-theme-2 | 99 | 1.53 → 1.67 s | 0.045 → 0.001 | 82 → 25 ms | **304 → 249 KB** |
+| glossary-edexcel-b | **86 → 99** | 1.84 s | **0.258 → 0.002** | 0 ms | 278 → 279 KB |
+| notes-edexcel-b | 98 → 100 | 1.28 → 1.47 s | 0.061 → 0.002 | **132 → 0 ms** | **520 → 315 KB** |
+
+**What the merges did, confirmed live:**
+
+- **Layout shift is gone on every page sampled.** CLS was 0.000–0.002 on
+  all twelve, against 0.044–0.258 the day before. The two pages that had
+  regressed recovered: the notes hub went from 93 to 100 and the Edexcel B
+  glossary from 86 to 99 (B1).
+- **KaTeX took about 200 KB and all blocking time off the notes pages.**
+  Both MathJax samples went from 132–151 ms of TBT to 0 ms, and from 520–556
+  KB to 315–353 KB (B3).
+- **Each section page now loads its own payload, so it is 55 KB lighter**
+  (AQA micro and Edexcel Theme 2), and TBT is down 53–57 ms (B2).
+
+**What got worse: simulated LCP, up 108–255 ms on ten of twelve.** The
+notes hub rose only 19 ms and the glossary not at all. Every page is still well
+inside "good" (2.5 s), and no score fell. Traced on the homepage:
+
+- First paint is unchanged (FCP 1.06–1.21 s on 27 November, 1.06–1.14 s on
+  28 November), and so is TTFB.
+- The LCP element is still `section.hero`.
+- All of the increase is in the "Render Delay" phase (600 → 750–793 ms),
+  which put the gap from FCP to LCP at 300 ms instead of 150 ms, one simulated round trip.
+- The likely cause is the 400 and 700 preloads B1 added: the simulator
+  counts fonts that are requested early, before first paint. It is the
+  same effect §B3 traced locally for KaTeX's fonts.
+- Chrome's own unthrottled LCP from the same runs moves both ways (up on
+  seven pages, down on five, inside network noise). So nothing shows that
+  real visitors are slower.
+
+That is the likely cause, not a proven one. Proving it would take an A/B
+of the preloads alone. The trade is what B1 chose: shifts of 0.13–0.26
+removed, against a simulated +150 ms on a metric that stays "good". It is
+not worth reversing on this evidence.
