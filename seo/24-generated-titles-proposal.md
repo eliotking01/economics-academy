@@ -1,8 +1,26 @@
 # Titles on the generated bank and practice pages — proposal (health check item 6)
 
-2026-11-28. **A proposal for Eliot's approval. Nothing is applied.** Visible
-wording on 493 published pages, so it needs an explicit yes, and the commit
-that applies it carries one `Text-Change:` trailer per page.
+2026-11-28. **APPROVED AND APPLIED, 2026-11-28.** Eliot approved all three
+decisions as recommended: the formula; practice pages take the notes' name;
+the titles that still overflow are left as they are. Applied in
+`scripts/serp_titles.py`, which both generators call, and pinned by
+`seo/tools/verify_seo.py` check 24. One `Text-Change:` trailer per page.
+
+**Two corrections to the figures below, found while building it:**
+
+- **The brand rung never fits.** "Rung 1 with the brand fits only where the
+  topic name is short" is wrong: even a three-letter topic makes rung 1 651px
+  for practice pages and more for the bank, so no page in either family
+  carries "| Economics Academy". The brand still shows in the URL line and
+  the site name above every result. Rungs used: 93 rung 2, 238 rung 3,
+  162 rung 4.
+- **442 fit, not 444, by the build's measure.** The generator cannot
+  measure kerning, so it sums Arial's advance widths, which over-measures by
+  up to 3px. Two titles that Chrome measures at under 600px count as over
+  in the build, so it reports 51 over, not 49. Over-measuring is the safe
+  direction: a title the build says fits does fit.
+
+The proposal as approved follows, unchanged.
 
 ## The problem, measured
 

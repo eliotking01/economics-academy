@@ -62,10 +62,12 @@ class ValidateTests(unittest.TestCase):
         self.assertIn("metaDescription is 10 chars, want 120-165",
                       errors_for(self.topic))
 
-    def test_page_title_suffix(self):
-        self.topic["pageTitle"] = "Demand questions"
-        self.assertIn("pageTitle must end '| Economics Academy'",
-                      errors_for(self.topic))
+    def test_page_title_is_derived_not_authored(self):
+        # Since 2026-11-28 the <title> comes from the notes page
+        # (serp_titles.py); an authored pageTitle would be silently ignored.
+        self.assertNotIn("pageTitle", self.topic)
+        self.topic["pageTitle"] = "Demand Questions | Economics Academy"
+        self.assertIn("pageTitle is no longer read", errors_for(self.topic))
 
     def test_question_count_band(self):
         self.topic["questions"] = self.topic["questions"][:3]

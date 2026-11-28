@@ -29,6 +29,8 @@ non-zero if any assertion fails, so this can gate a future change.
    21  the tutoring head stays inside its measured snippet ceilings
    22  the tutoring FAQPage matches the visible FAQ, question for question
    23  the full Person node is on tutoring.html and about.html agrees
+   24  every bank and practice topic title is the first ladder rung that
+       fits 600px, named as its notes page (scripts/serp_titles.py)
 
 Usage:
     python3 seo/tools/verify_seo.py
@@ -695,6 +697,50 @@ def main() -> int:
                        "different @ids - they must stay one entity")
     check("23 the full Person node is on tutoring.html and about.html agrees",
           bad, f"fields: {', '.join(PERSON_FIELDS)}")
+
+    # 24 --------------------------------------------------------------------
+    # Added 2026-11-28 (health check item 6, seo/24-generated-titles-
+    # proposal.md, approved by Eliot). Every past-paper and practice TOPIC
+    # page's <title> is the first rung of scripts/serp_titles.RUNGS that fits
+    # 600px in 20px Arial, built from the matching notes page's display name.
+    # The rungs and the width table are imported, as 15 imports the notes
+    # formula; the topic name is NOT - it is read from the PUBLISHED notes
+    # page's own <title>, so a generator that took the name from anywhere
+    # else, or a notes rename that the other families missed, fails here.
+    # Coverage is asserted too: a topic page this check never reached would
+    # pass by omission.
+    import serp_titles  # noqa: E402  (scripts/ went on sys.path for 13)
+    bank_index = json.loads((REPO / "past-paper-questions" / "questions.json")
+                            .read_text(encoding="utf-8"))
+    bank_pages = {t["url"].strip("/") + "/index.html": t["notesUrl"].lstrip("/")
+                  for t in bank_index["topics"].values() if t.get("hasPage")}
+    practice_pages = {p: "revision-notes/" + p.split("/", 1)[1] for p in pages
+                      if p.startswith("practice-questions/")
+                      and len(Path(p).parts) == 3
+                      and Path(p).name != "index.html"}
+    want_practice = len(list((REPO / "questions-data").glob("*/*.json")))
+    bad = []
+    for family, kind, mapping in (
+            ("past-paper", serp_titles.PAST_PAPER, bank_pages),
+            ("practice", serp_titles.PRACTICE, practice_pages)):
+        for page, notes in mapping.items():
+            if page not in parsed or notes not in parsed:
+                bad.append(f"{page}: page or its notes page {notes} not indexable")
+                continue
+            name = parsed[notes].title.split(" – ", 1)[0]
+            label = serp_titles.board_label(Path(notes).parts[1])
+            want = serp_titles.title(name, kind, label)
+            if parsed[page].title != want:
+                bad.append(f"{page}: title {parsed[page].title!r}, "
+                           f"expected {want!r}")
+    if len(practice_pages) != want_practice:
+        bad.append(f"{len(practice_pages)} practice topic pages checked, "
+                   f"questions-data/ has {want_practice} topics")
+    over = sum(serp_titles.width_px(parsed[p].title) > serp_titles.BUDGET_PX
+               for p in [*bank_pages, *practice_pages] if p in parsed)
+    check("24 bank and practice topic titles fit the ladder, named as the notes",
+          bad, f"{len(bank_pages)} + {len(practice_pages)} pages, "
+               f"{over} over {serp_titles.BUDGET_PX}px at the last rung")
 
     # ---------------------------------------------------------------- report
     width = max(len(n) for n, _, _, _ in results)

@@ -53,6 +53,13 @@ append-a-block scripts that used to write those panels into the rendered
 pages were retired on 2026-08-23; `scripts/tests/test_notes_extras.py` pins
 that the derived counts agree with the committed index.
 
+`serp_titles.py` (2026-11-28) is the `<title>` of every past-paper and
+practice TOPIC page: the notes page's display name, the board, and the first
+of four rungs that fits 600px in 20px Arial, by a pinned width table.
+`build_past_paper_questions.py` and `build_questions.py` both call it, so
+renaming a topic's notes `<title>` renames all three families on the next
+build; `verify_seo.py` check 24 reads the published notes titles to prove it.
+
 `bake_templates.py --apply` owns the baked header, footer, script tail and (since
 2026-08-23) the `<head>` analytics loader (`sync_gtag()`, from `page_shell.GTAG`)
 and the stylesheet block (`sync_fonts()`, from `page_shell.stylesheet_block()` -
