@@ -1,8 +1,11 @@
 # Owner To-Do — things only Eliot can do
 
-**Do next: 6 items. Soon, before term: 11 items.**
-**The most important: create the Google Business Profile and start collecting
-reviews — the head tutoring query is constrained by authority, not the page.**
+**Do next: 4 items. Soon, before the spring term: 6 items. Waiting on your
+keep or drop: 3 items.**
+**The most important: Request indexing on the ten AQA notes pages Google
+still reports as `noindex`** — the tag came off in August and Google has not
+been back since May–July, so ten real pages are out of the index for a
+reason that no longer exists. One day's manual quota.
 
 Kept out of the published site via `_config.yml`. **One prioritised list**,
 consolidated 2026-08-16 at the end of the site-wide overhaul,
@@ -10,73 +13,50 @@ consolidated 2026-08-16 at the end of the site-wide overhaul,
 audits left behind — `seo/13-gsc-manual-todo-2026-08-21.md`,
 `seo/15-notes-seo-manual-todo-2026-08-21.md` and
 `seo/18-notes-content-approval-2026-08-21.md` (SUPERSEDED banners; nothing
-still open lives only there) — and **again 2026-08-26** in the September
+still open lives only there) — **again 2026-08-26** in the September
 clean-up, when the finished build logs (now `_archive/FLASHCARDS_PROGRESS.md`,
 `_archive/PAST-PAPERS-PROGRESS.md`, `_archive/QA_FIXES_PROGRESS.md`) and the
 audit handover in `docs/audit/PROGRESS.md` gave up their open items to this
-file. Items are in priority order within each group.
+file, and **again 2026-11-28** in the November health check, item by item
+with Eliot: done items moved to "Done", dropped ones to the dated note under
+"Dropped", and everything kept re-dated. Items are in priority order within
+each group.
 
 **Things that are already *wrong* still go in `docs/REVIEW-NOTES.md` (site) or
 `docs/CONTENT_ISSUES.md` (flashcards), not here.** This file points at the
 decisions waiting in those logs; it does not repeat them.
 
-## Do next — this week
+## Do next — this week (re-dated 2026-11-28)
 
-- [ ] **The tutoring SEO pass went live this morning — 10 minutes, today if
-      you can (merge `0bcac57c`, PR #33, 2026-08-26).** Request indexing for
-      `/tutoring.html` and `/about.html` (both changed), and run Google's
-      Rich Results Test on the live tutoring URL — the after-deploy step the
-      pass left open. Expect the FAQPage and Person nodes to parse; FAQ rich
-      results earn nothing since May 2026, which is known and fine. (Source:
-      PROGRESS.md "Tutoring page SEO pass".)
-- [ ] **Request indexing for the best of the 46 new question-bank pages —
-      20 minutes.** The sitemap is re-submitted (24 August), but 46 pages will
-      take weeks to index on their own, and Search Console's manual quota is
-      about 10 URLs a day. Spend it on these, in this order — ranked by what
-      the site actually gets impressions for in the 28 days to 21 August
-      (`seo/gsc-exports/21-08-2026/performance-28d-compare/Queries.csv`), not
-      by guesswork:
+- [ ] **Request indexing for the ten AQA notes pages still under "Excluded by
+      'noindex' tag" — 10 minutes.** You said you would at the health
+      check's Gate A (2026-11-27). The tag was removed in August; their
+      `Last crawled` dates run from 24 May to 13 July 2026, so the verdict
+      describes pages that no longer exist and there is nothing to fix in the
+      repo (`seo/23-health-check-2026-11-27.md` §2). Check first whether the
+      August validation is still open — if it is, let it finish rather than
+      starting another. The ten, from the 2026-11-27 export:
 
-      1. `/past-paper-questions/edexcel/4-1-2-specialisation-trade/` — 181 impressions over 42 queries
-      2. `/past-paper-questions/edexcel/1-4-2-government-failure/` — 102, "government failure definition" at position 13
-      3. `/past-paper-questions/aqa/1-3-4-price-elasticity-of-supply/` — 80, but position 35, so the most upside
-      4. `/past-paper-questions/aqa/1-2-2-imperfect-information/` — 58
-      5. `/past-paper-questions/edexcel/1-1-2-positive-normative-statements/` — 11
-      6. `/past-paper-questions/edexcel/3-4-6-monopsony/` — 4
-      7. `/past-paper-questions/aqa/1-8-5-merit-and-demerit-goods/` — 2
+      1. `/revision-notes/aqa-a2-macro/2-5-2-supply-side-policies.html`
+      2. `/revision-notes/aqa-a2-micro/1-4-8-technological-change.html`
+      3. `/revision-notes/aqa-a2-micro/1-6-6-the-national-minimum-wage.html`
+      4. `/revision-notes/aqa-a2-micro/1-4-7-profit.html`
+      5. `/revision-notes/aqa-a2-micro/1-3-5-the-determination-of-equilibrium-market-prices.html`
+      6. `/revision-notes/aqa-a2-micro/1-1-3-economic-resources.html`
+      7. `/revision-notes/aqa-a2-micro/1-8-10-government-failure.html`
+      8. `/revision-notes/aqa-a2-micro/1-1-5-production-possibility-diagrams.html`
+      9. `/revision-notes/aqa-a2-micro/1-2-2-imperfect-information.html`
+      10. `/revision-notes/aqa-a2-micro/1-5-2-the-objectives-of-firms.html`
 
-      **Two caveats, so this is not read as more than it is.** Those
-      impressions are the *notes* pages ranking on those queries, not the new
-      bank pages — they say a topic has visible demand, not that the bank page
-      will rank. And **zero impressions does not mean nobody searches it**: it
-      means the site is not currently visible for it. Public goods, the trade
-      cycle and balance of payments all scored zero, which is why they are not
-      on this list despite being obvious revision topics — they are candidates
-      for the *next* read, once the pages have had a chance to be seen.
+- [ ] **Request indexing for the three question-bank pages still not indexed
+      — 5 minutes, the next day's quota.** This was seven pages in August;
+      four are indexed in the 2026-11-26 export. The three left, in the
+      original priority order:
 
-- [ ] **Search Console, after the notes push (live since 2026-08-22, merge
-      `ee24918`) — 10 minutes.** The live spot-check is done (2026-08-26,
-      Claude: both sample topic pages serve the new title, the byline and the
-      contents list). What needs your account: URL-inspect one Edexcel and
-      one AQA topic page and **Request indexing**; re-submit
-      `sitemaps/revision-notes.xml` so the new `lastmod` dates are picked up.
-      Do **not** request a validation on any error type — see "Already
-      scheduled" for when.
-- [ ] **Read the twin-board map — 20 minutes, the highest-value review on this
-      list.** 109 links say "Studying AQA instead? *[topic]* covers this on
-      AQA" (and the reverse). A wrong row sends a student to the wrong board's
-      content. Print it: `python3 scripts/notes_twins.py`; the deliberately
-      unpaired: `python3 scripts/notes_twins.py --unpaired`. Start with the
-      four rows I am least sure of, then skim the rest:
-      - Edexcel 3.5.3 Wage Determination → AQA 1.6.3 Competitive Wage
-        Determination (AQA splits this across 1.6.3–1.6.5)
-      - Edexcel 3.4.6 Monopsony → AQA 1.6.4 Wage Determination: Monopsony
-        (AQA has no monopsony page of its own)
-      - Edexcel 1.3.4 Information Gaps → AQA 1.2.2 Imperfect Information (the
-        measured best match was 1.8.6 Market Imperfections)
-      - Edexcel 4.4.2 Market Failure in the Financial Sector → AQA 2.4.4 The
-        Regulation of the Financial System (prose similarity only 0.062)
-      A wrong row is one line in `scripts/notes_twins.py`.
+      1. `/past-paper-questions/aqa/1-3-4-price-elasticity-of-supply/`
+      2. `/past-paper-questions/edexcel/3-4-6-monopsony/`
+      3. `/past-paper-questions/aqa/1-8-5-merit-and-demerit-goods/`
+
 - [ ] **One 30-second check in Kit**: confirm "double opt-in" (the
       confirmation email) is ON for form 9803307 — it's Kit's default, and
       the home page already promises "You will get a confirmation email
@@ -85,103 +65,69 @@ decisions waiting in those logs; it does not repeat them.
       confirmation email arrives and you appear as a subscriber in Kit. This
       is the only thing that proves the form works end to end.
 
-## Soon — before term starts
+## Soon — before the spring term (re-dated 2026-11-28)
 
-- [ ] **Two Google Fonts leftovers, both harmless, both stale.** Found
-      2026-09-15 while writing the Turnstile privacy wording; logged rather
-      than fixed, because neither is in that branch's scope.
-      **(a)** 14 pages still carry `<link rel="preconnect">` to
-      `fonts.googleapis.com` and `fonts.gstatic.com`, left behind when the
-      fonts were self-hosted on 2026-08-23. Nothing is fetched from either
-      host any more, so they are dead markup opening two TLS connections for
-      nothing. `verify_css_load_order.py` does not catch them — it holds the
-      *stylesheet* link count at 0/463, and a preconnect is not a stylesheet
-      link. Count them with
-      `grep -rl "fonts.googleapis\|fonts.gstatic" --include='*.html' . | grep -v _archive`
-      rather than trusting the 14.
-      **(b)** `privacy.html` still lists "Google Fonts" twice as something the
-      site loads (the sharing list and the external-resources paragraph). The
-      MathJax-from-jsDelivr half of both sentences is still true — 61 pages —
-      so it is the Google Fonts half alone that needs to go. That is visible
-      wording on a published page, so it needs an explicit instruction and a
-      `Text-Change:` trailer.
-
-- [ ] **Google Business Profile**: as an online-only service you can create a
-      profile without a public address ("service area" business). It enables
-      Google reviews, which show for brand searches — the single cheapest
-      trust signal available. Context from the notes audit: you have
-      impressions and no clicks on `a level economics tutor online` (56
-      impressions, position 35), `online a level economics tutor` (47,
-      position 23) and `a level economics tuition` (50, position 52). Those
-      are the queries that pay; 23rd–52nd is nowhere, and the tutoring page is
-      what has to convert. A separate piece of work — flagged so it is not
-      lost.
-- [ ] **Collect Google reviews** (once the profile exists): ask 3–5 recent
-      parents/students. Tutorful reviews cannot be imported. **When five or
-      more real ones exist, tell Claude Code** — the tutoring page's trust
-      line then gains the real Google count (never before, and never a
-      rounded-up number). Context from the 2026-08-25 tutoring pass: the
-      one individual tutor site ranking for both board queries leads with
-      "87+ five-star Google reviews"
-      (`seo/21-tutoring-baseline-2026-08-25.md` Part 3).
 - [ ] **Fix the Open Graph image — 30 minutes.** `og-image.png` is the logo at
       1200×1200, but every page declares `twitter:card = summary_large_image`,
       which wants ~2:1, so shared links render as a cropped logo. Make a
       1200×630 image — site name, "A-Level Economics Revision Notes", the
       board names, clean background (Canva will do it) — save it as
       `og-image-wide.png` and Claude Code wires it in and bumps the
-      cache-busting `?v=`. Per-topic OG images are a generator job for later
-      and need your design call first.
+      cache-busting `?v=`. Item 7 of the November health check is waiting
+      on this file. Per-topic OG images are a generator job for later and
+      need your design call first.
 - [ ] **Backlinks** — realistic, white-hat only: tutor directories (First
       Tutors, Tutor Hunt), university alumni pages; when emailing schools or
-      teachers, link the notes hub, not the tutoring page.
+      teachers, link the notes hub, not the tutoring page. With the Google
+      Business Profile dropped (2026-11-28), this is the one authority lever
+      left for the tutoring queries.
 - [ ] **Optional, alongside the backlinks line above: The Tutors'
       Association.** Membership has a fee and gives a directory listing
       and a badge — your call whether the badge earns it. First Tutors
       and Tutor Hunt free listings are already named above.
-- [x] ~~**Check each exam board's licensing terms for hosting past papers.**~~
-      **Closed: checked by Eliot, 2026-10** (recorded in D67, 2026-10-24).
-      It covered both questions it asked: hosting the paper PDFs, and the
-      question bank reproducing Pearson and AQA question text verbatim on
-      the site's own pages. Closed here 2026-11-17, in Phase 4 Step 3 of
-      the Edexcel B bank, which the brief tied it to.
 - [ ] **OCR A Level Paper 3, June 2023 — the question paper is missing.** Both
-      PDFs at that path are the mark scheme, byte-identical. Download H460/03
-      June 2023 from OCR and save it over the existing question-paper
-      filename. No URL, link or sitemap change.
+      PDFs at that path are the mark scheme, byte-identical (re-checked
+      2026-11-28: still identical). Download H460/03 June 2023 from OCR and
+      save it over the existing question-paper filename. No URL, link or
+      sitemap change.
 - [ ] **Check the economics of the glossary's authored definitions.**
       `_working/glossary/authored-review.md` lists the 138 definitions written
       *for* the glossary rather than lifted from the notes — the only wording
       on the site that is not the notes' own. Correct anything wrong in
       `glossary-data/authored.json`; Claude Code re-runs the extractor and
       builder.
+- [ ] **URL-inspect two or three of the PDFs in "Duplicate without
+      user-selected canonical" — 10 minutes, before the next Search Console
+      read.** 81 PDFs sit there (August: 8), 64 of them crawled in November;
+      Google has decided they duplicate some other URL and the export does
+      not say which. The inspection's "Google-selected canonical" line will.
+      (`seo/23-health-check-2026-11-27.md` §2, the `pdfs.xml` decision.)
+
+## Waiting on your keep or drop (asked 2026-11-28)
+
+Unchanged since before the health check; reply keep (and it moves up) or drop.
+
 - [ ] **A Lessonspace screenshot for the tutoring page — 10 minutes.** One
       image of a lesson whiteboard, no student name visible. It shows a
       parent what "online lesson" actually means; no ranking claim. Claude
       Code places it in How It Works with proper sizing and a WebP twin.
-- [ ] **Search the two tutor queries yourself — 2 minutes.** "a level
-      economics tutor" and "online a level economics tutor" in a clean
-      browser profile, note what you see, log the date in the Rank-check
-      log below. Google blocked every automated SERP route during the
-      2026-08-25 pass, so the competitor ordering in seo/21 Part 3 is
-      approximate until a human looks.
-- [ ] Optional writing task: 1–2 sentences for the About page on who you are
-      outside economics (a hobby, what you're like to work with) — humanises
-      the page for parents. No placeholder waits on it; tell Claude where you
-      want it if you write it.
-## Content work — your judgement, at your pace
-
-Everything here changes a word a student reads, so each page needs your
-explicit yes and the wording is yours. Claude Code does the markup, the
-rebuild and the checks.
-
-- [ ] **Expand the seventeen thin pages.** Under 500 words in `<main>` against
-      a site median of 741 and competitor pages of 1,200–2,000. Twelve are AQA
-      micro, which makes it a section-level project rather than seventeen
-      decisions. Per page: expand, merge into a neighbour, or leave it because
-      the spec point genuinely is that small — **do not pad for word count**;
-      a longer bad page ranks worse than a short good one. Thinnest first
-      (words in `<main>`, measured 2026-08-21 by `seo/tools/notes_baseline.py`):
+      Not done as of 2026-11-28.
+- [ ] **The audit's five held items — their gate has passed.** Wave 3.4,
+      4.7, 4.8, PH05-019/020/021 and PH03-049 step 2 were held from
+      2026-08-14 on the day-45 Search Console re-measure (D45 — a
+      measurement-integrity hold, not a risk hold). That read is done: the
+      November read in `seo/23-health-check-2026-11-27.md` §2 answers it.
+      Pick them up, or drop them. The list and its reasoning:
+      `docs/audit/PROGRESS.md`, the 2026-08-14 handover ("What is left, and
+      there is nothing else").
+- [ ] **Expand the seventeen thin pages.** None expanded as of 2026-11-28.
+      Under 500 words in `<main>` against a site median of 741 and
+      competitor pages of 1,200–2,000. Twelve are AQA micro, which makes it
+      a section-level project rather than seventeen decisions. Per page:
+      expand, merge into a neighbour, or leave it because the spec point
+      genuinely is that small — **do not pad for word count**; a longer bad
+      page ranks worse than a short good one. Thinnest first (words in
+      `<main>`, measured 2026-08-21 by `seo/tools/notes_baseline.py`):
 
       | Page | Words |
       | --- | ---: |
@@ -213,6 +159,13 @@ rebuild and the checks.
       `python3 seo/tools/rewrite_notes_meta.py --apply` (refreshes its
       `dateModified`), then `python3 scripts/extract_glossary.py && python3
       scripts/build_glossary.py`.
+
+## Content work — your judgement, at your pace
+
+Everything here changes a word a student reads, so each page needs your
+explicit yes and the wording is yours. Claude Code does the markup, the
+rebuild and the checks. All kept on 2026-11-28.
+
 - [ ] **Place the diagrams.** 72 of the 166 topic pages carry no image or
       inline SVG, and diagram/graph queries are 7–9% of your impressions — the
       third-largest pattern in your Search Console data. The 72-row table —
@@ -249,24 +202,17 @@ rebuild and the checks.
       (AQA 2.6.2). New economics prose, so each is yours to write or
       commission; several overlap the thin-pages list above.
 - [ ] **Decide the open economics findings in `docs/REVIEW-NOTES.md`.** Each
-      needs an explicit instruction before a page is touched. Open as of
-      2026-08-22 (evidence under each ID): **N-Q8** on AQA `2-2-2` (the role of
-      expectations — new prose, tested by a live question); **N-Q11** (`2.4.1`
-      and `2.4.2` substantially duplicate each other — restructuring);
-      **N-Q7** (`2-6-5` dated HDI figures); **N-Q12, N-Q13, N-Q14, N-Q16,
-      N-Q17, N-Q18, N-Q19, N-Q20** (spec alerts that promise what the page
-      does not teach, or a textbook simplification — each is "write the
-      missing paragraph or trim the claim"); **C4** (AQA `2-2-3`, `1-5-6`
-      cross-reference Edexcel theme numbers — needs reading, not grepping);
-      **C5** (`2-1-2` unemployment-rate denominator v the ILO definition);
-      **G4** (`Regulation` defined twice, neither reads as a definition);
-      **G1** (`/contact.html` at 343 words is not indexed — a content decision,
-      not to be rushed); ~~**N-Q21**~~ (the comparative-advantage example:
-      resolved 2026-10-19, Germany now has the absolute advantage in both
-      goods on every page that uses it). `docs/CONTENT_ISSUES.md`
-      has one open item — **#37**, five flashcard alt texts still describing
-      single-panel versions of two-panel SVGs (added 2026-08-26); the other
-      36 are 35 fixed, 1 rejected.
+      needs an explicit instruction before a page is touched. **Read the log,
+      not a list here:** the list this item used to carry was written
+      2026-08-22 and went stale — findings N-Q22 to N-Q26 have been logged
+      since, and several have been resolved, each with its own status line
+      under its ID. As of 2026-08-22 the open ones were N-Q7, N-Q8 (AQA
+      `2-2-2`), N-Q11, N-Q12–N-Q14, N-Q16–N-Q20, C4, C5, G4 and G1
+      (`/contact.html` not indexed — a content decision); check each
+      against the log's current status before deciding. `docs/CONTENT_ISSUES.md`
+      (flashcards) is the other log — in August its one open item was
+      **#37**, five flashcard alt texts still describing single-panel
+      versions of two-panel SVGs.
 - [ ] **Fourteen definitions you have already written are invisible to the
       glossary — optional, about an hour.** Five pages carry a definition
       under a plain `<strong>Term:</strong>` rather than a `key-definition`
@@ -341,68 +287,17 @@ rebuild and the checks.
 
 ## Already scheduled
 
-- [ ] **~20 September 2026 — validate "Alternate page with proper canonical
-      tag"** in Search Console (Indexing → Pages → that issue → Validate Fix).
-      **Not before.** The count is meant to rise before it falls — it went
-      9 → 15 between 8 and 21 August as Google re-crawled each old
-      `…/index.html` twin and learned it is now unlinked. Validating while it
-      is still climbing would fail and cost a fortnight. Step-by-step in
-      `seo/13-gsc-manual-todo-2026-08-21.md`, task 8a.
-- [ ] **~21 September 2026 — first read of the new notes titles, 10 minutes.**
-      Export Search Console performance for the previous 28 days filtered to
-      `/revision-notes/`. There is **no clean pre-change baseline** — the notes
-      were not complete before the 2026 exams and the 21 August export is
-      half your own searching — so compare *shares and positions*, not raw
-      totals; September is term starting, so traffic rises whatever you do;
-      discount anything at position 1–3 with no clicks. Titles usually show a
-      CTR effect within 2–4 weeks of recrawl; position moves take longer.
-      Read it as measuring **both** title changes together (AQA codes off
-      21 Aug, Edexcel codes off 22 Aug, D54). If average position on topic
-      queries is flat after six weeks, titles aren't the constraint and the
-      next lever is content depth and diagrams.
-- [ ] **~22 September 2026 GSC check**: check the home page held or
-      improved (baseline: 223 clicks, 2,463 impressions, position 17.35,
-      CTR 9.05%) — this comparison is clean. **The tutoring comparison is
-      directional only** (D63, 2026-08-25: the tutoring-page freeze was
-      lifted for the SEO pass, so the page changes mid-window; its
-      2026-08-08 baseline — position 26.27, 440 impressions, 17 clicks —
-      still gives the direction of travel, not a clean read). The D45 wait
-      was overridden on 2026-08-15 (D50), so treat any movement on
-      revision-notes and past-papers pages as directional only (their
-      baselines: notes hub 361 clicks pos ≈9.5, edexcel-b 158, ocr 133,
-      aqa 51).
-- [ ] **~22 September 2026 — the audit's five held items unblock.** Wave 3.4,
-      4.7, 4.8, PH05-019/020/021 and PH03-049 step 2 have been held since
-      2026-08-14 on the day-45 GSC re-measure (D45 — a measurement-integrity
-      hold, not a risk hold; the date is the only gate). Once the ~22
-      September reads above are done, tell Claude Code and each can be
-      picked up. The list and its reasoning: `docs/audit/PROGRESS.md`, the
-      2026-08-14 handover ("What is left, and there is nothing else").
-- [ ] **1 October 2026 — re-export the Search Console CSVs** into
-      `seo/gsc-exports/01-10-2026/` (Indexing → Pages → each row under "Why
-      pages aren't indexed" → Export, plus the indexed list, same filenames as
-      21 August) and re-run the audit. One command:
-      `python3 seo/tools/gsc_reconcile.py seo/gsc-exports/01-10-2026 --diff seo/gsc-exports/21-08-2026`.
-      What to expect, stated in advance so it can be checked rather than
-      rationalised, is in `13-…` task 8b. The three things to look at hardest:
-      whether "Excluded by 'noindex' tag" has cleared to zero; whether
-      revision-notes indexed has climbed from 60 towards 130–150; and whether
-      `/revision-notes/` has recovered the 22 clicks and three ranking
-      positions it lost in August — if not, that is a question in its own
-      right and the biggest on the site.
-- [ ] **1 October 2026 — decide on `sitemaps/pdfs.xml`.** If Google has still
-      indexed only 11 of the 283 PDFs, stop submitting them. Not because they
-      cost crawl budget — that was measured and they do not, beyond one burst
-      on 8–9 August — but because a sitemap should list URLs you expect to be
-      indexed. The change is scoped and ready as Action 3 in `seo/12-…`.
-- [ ] **Early November 2026 — the term-time Search Console export.** The
-      notes strategy was built on 28 contaminated, out-of-season days, and the
-      May–June re-export was parked because the notes were not complete then.
-      The autumn term is the first clean window: once a few weeks of it have
-      accrued, export Queries and Pages for a 28-day slice to
-      `seo/gsc-exports/term-time-2026-autumn/` and ask Claude Code to re-run
-      the `seo/14-notes-keyword-brief.md` §1 pattern analysis and note what
-      moved.
+Every dated read the August audits set (the ~20–22 September reads, the
+1 October re-export and `pdfs.xml` decision, the early-November term-time
+export) was answered by the one November read — see "Done", 2026-11-27.
+
+- [ ] **The next Search Console read — no date set yet; pick one.** Same
+      method as the November read (`seo/23-health-check-2026-11-27.md` §2:
+      export into a dated folder under `seo/gsc-exports/`, then
+      `python3 seo/tools/gsc_reconcile.py <folder>`). Two things are already
+      waiting on it: **re-decide `sitemaps/pdfs.xml`** (kept on 2026-11-27
+      because its trigger was not met — 23 of the 283 indexed, not 11), and
+      read the URL-inspect results from "Soon" against the 81 duplicate PDFs.
 - [ ] **Spring 2027 — the URL question.** `seo/16-url-structure-and-redirect-options.md`
       sets it out: the URLs are frozen because GitHub Pages cannot issue a
       301, the gain from renaming is small, and you were mid-way through an
@@ -411,11 +306,34 @@ rebuild and the checks.
       (`13-…` task 7a): Performance → Compare → Last 28 days v same period
       last year, Page tab filtered to `/past-papers/` and `/revision-notes/`.
       Settles whether August's hub-page losses were seasonal. Skip if the
-      property has no 2025 data — the October read answers it later.
+      property has no 2025 data.
 - [ ] **Optional — a keyword tool.** Skip for now: 166 pages are not yet
       ranking for the terms you already know about. If ever: Google Keyword
       Planner (free, banded), Google Trends (seasonality), or Ahrefs/Semrush
       at ~£99/month only if you would use it monthly.
+
+## Dropped — 2026-11-28
+
+Taken off the list in the November health check. Kept here, with the reason,
+so a dropped item is not mistaken for a forgotten one.
+
+- **Google Business Profile** — dropped by Eliot. It was the "most
+  important" line from August: an online-only "service area" profile, for
+  Google reviews on brand searches. The tutoring queries it was meant to help
+  are recorded in `seo/21-tutoring-baseline-2026-08-25.md`.
+- **Collect Google reviews** — dropped by Eliot, with the profile it
+  depended on. The tutoring page's trust line therefore stays without a
+  Google review count.
+- **"Search Console, after the notes push"** (URL-inspect one Edexcel and
+  one AQA topic page, re-submit `sitemaps/revision-notes.xml`) — overtaken:
+  128 of the 179 August notes pages are indexed in the 2026-11-26 export.
+- **Validate "Alternate page with proper canonical tag"** (was scheduled
+  ~20 September) — not worth validating. The bucket holds 68 URLs on
+  2026-11-27, every one a query-string URL (`?topic=`, `?board=…&topic=`)
+  or an old `…/index.html` twin, each correctly pointing at its canonical.
+  That is the report working as intended, not an error to clear.
+- **Four of the seven question-bank indexing requests** — those pages are
+  indexed; the other three are in "Do next".
 
 ## Rank-check log
 
@@ -457,8 +375,41 @@ Console is then explainable rather than alarming.
   The pass's SERP evidence came from the autocomplete API and a non-Google
   index instead — `seo/21-tutoring-baseline-2026-08-25.md` Part 3.
 
+- **Date to confirm (on or before 2026-11-28) — Eliot searched the two
+  tutor queries** ("a level economics tutor", "online a level economics
+  tutor") in a clean browser profile, reported done in the health check.
+  Replace this line's date with the real one.
+
 ## Done — kept only where the DATE matters to a later measurement
 
+- **2026-11-28 — the health check's OWNER-TODO pass, item by item.** Done by
+  Eliot: the **Rich Results Test** on the live tutoring URL; the
+  **twin-board map** read; the **two tutor queries** searched in a clean
+  profile (date for the Rank-check log still to add); the **About page
+  sentences**. Checked by Claude: `/tutoring.html` and `/about.html` are
+  both indexed (2026-11-26 export), closing the "tutoring SEO pass went
+  live" item; **no published page preconnects to Google Fonts** (the 14
+  hits the September note counted are all under `_archive/`), and the
+  privacy page's Google Fonts and jsDelivr wording comes out in PR #62,
+  together with the last jsDelivr load — closing both halves of the "two
+  Google Fonts leftovers" item.
+- **2026-11-27 — the November Search Console read**
+  (`seo/23-health-check-2026-11-27.md` §2, exports in
+  `seo/gsc-exports/27-11-2026/`). One read answered every dated item the
+  August audits scheduled: "Excluded by 'noindex' tag" 26 → 10 (all ten
+  stale, see "Do next"); revision-notes indexed 128 of the 179 old URLs
+  plus 70 of the 90 new; `/revision-notes/` recovered to position 5.96;
+  `sitemaps/pdfs.xml` **kept** (Eliot, 2026-11-27 — 23 of 283 indexed, so
+  the stop trigger was not met); and the `seo/14` §1 pattern analysis
+  re-run for term time. This is the baseline for the next read.
+- **2026-11-27 — live web vitals re-measured** (`seo/lh-live-2026-11-27/medians.json`,
+  same script and flags as August, plus four new sample pages). The record
+  and the before/after for the fixes it led to are `seo/23` §1 and Phase B.
+- **Checked by Eliot, 2026-10 — each exam board's licensing terms for
+  hosting past papers** (recorded in D67, 2026-10-24). It covered both
+  questions it asked: hosting the paper PDFs, and the question bank
+  reproducing Pearson and AQA question text verbatim on the site's own
+  pages. Closed 2026-11-17, in Phase 4 Step 3 of the Edexcel B bank.
 - **2026-08-26 — live web vitals re-measured after the notes redesign**
   (Claude, `seo/lh-live-2026-08-26/medians.json`, the same script and flags
   as the performance pass, so the comparison holds). The answer the old
@@ -599,12 +550,12 @@ or `docs/CONTENT_ISSUES.md` instead.
       (Part 2 gap 5) and asked for two sentences from you; every other item
       in that pass was decided yes or no, this one was left. (Source:
       `seo/22-tutoring-seo-proposals-2026-08-25.md`, Group B item 6.)
-- [ ] **Migrate the revision notes from MathJax to KaTeX.** The glossary
-      pre-renders KaTeX at build time; the LaTeX-bearing notes pages still load
-      MathJax 3 from a CDN, so the same formula looks slightly different in the
-      two places. Converging would also drop a CDN dependency and make formulae
-      render with JavaScript off site-wide. The biggest single item on this
-      list, and entirely optional.
+- [ ] **Decide how premium content is delivered — no decision yet, and none
+      due.** Researched in the November health check:
+      `docs/PAID-CONTENT.md` (2026-11-28) sets out where paid files can
+      live (never in this public repo) and five ways to sell them, with a
+      recommendation. Eliot read it on 2026-11-28 and will decide later;
+      re-check its fees and providers before acting, as both move.
 - [ ] **A downloadable PDF glossary per board.** Deliberately not in v1 — it
       needs a headless browser or a PDF library in a repo with no build
       dependencies, and becomes a second artefact that drifts from the page.
@@ -640,3 +591,10 @@ and both are live, so it had nothing left to say:
 
 - Glossary and formulae merged 2026-08-09 — 325 terms, 34 formulae, three pages.
 - Interactive flashcards live — six decks with Leitner spaced repetition.
+
+**Shipped from this list since:**
+
+- The notes moved from MathJax to KaTeX in the November health check (PR
+  #62): formulae are pre-rendered at build time, as the glossary's already
+  were, so they match across the site, render with JavaScript off, and no
+  page loads anything from a CDN.
