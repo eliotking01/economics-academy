@@ -53,7 +53,6 @@ ALLOWED_SUFFIXES = {
 ALLOWED_NAMES = {
     "CNAME",        # GitHub Pages custom-domain config
     "robots.txt",
-    "LICENSE.txt",
 }
 
 # Known and accepted exceptions, each with the reason and where it is tracked.
