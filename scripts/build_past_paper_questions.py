@@ -59,6 +59,7 @@ import board_data  # noqa: E402
 # Wave 2 Phase 6. page_shell.py owns the <head> for every family now.
 import page_shell as shell  # noqa: E402
 import prettier_util  # noqa: E402
+import serp_titles  # noqa: E402
 DATA = ROOT / "past-paper-questions-data"
 PAGE_DIR = ROOT / "past-paper-questions"
 OUT = PAGE_DIR / "questions.json"
@@ -1474,11 +1475,12 @@ def render_topic_page(index, slug, collisions=frozenset()):
     span = year_span(index, qs)
     name = display_title(index, slug, collisions)
 
-    title = (
-        f'{name} Past Paper Questions &mdash; {board["name"]} A-Level '
-        f"Economics | Economics Academy"
-    )
-    title = html.unescape(title)
+    # The <title> takes the notes page's display name and board label, not
+    # this page's own name, so the three families agree (serp_titles.py,
+    # approved 2026-11-28). The <h1>, description and crumbs keep `name`.
+    _, _, notes_dir, notes_file = t["notesUrl"].split("/")
+    title = serp_titles.for_notes_page(
+        notes_dir, notes_file.removesuffix(".html"), serp_titles.PAST_PAPER)
     desc = (
         f'{len(qs)} {board["name"]} A-Level Economics past paper questions on '
         f'{name} (spec {t["spec"]}), {span.replace("&ndash;", " to ")}. '

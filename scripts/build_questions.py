@@ -41,6 +41,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import board_data  # noqa: E402
 # Wave 2 Phase 6, the last of the five. page_shell.py owns the <head>.
 import page_shell as page_shell_mod  # noqa: E402
+import serp_titles  # noqa: E402
 DATA_DIR = ROOT / "questions-data"
 OUT_DIR = ROOT / "practice-questions"
 NOTES_DIR = ROOT / "revision-notes"
@@ -536,7 +537,7 @@ def validate(topic, path, seen_ids):
 
     required = [
         "board", "boardDir", "boardName", "spec", "slug", "title",
-        "shortTitle", "pageTitle", "metaDescription", "intro",
+        "shortTitle", "metaDescription", "intro",
         "notesTeaser", "questions",
     ]
     for field in required:
@@ -560,8 +561,11 @@ def validate(topic, path, seen_ids):
     desc = topic["metaDescription"]
     if not 120 <= len(desc) <= 165:
         errors.append(f"metaDescription is {len(desc)} chars, want 120-165")
-    if not topic["pageTitle"].endswith("| Economics Academy"):
-        errors.append("pageTitle must end '| Economics Academy'")
+    # The <title> is derived from the notes page since 2026-11-28
+    # (serp_titles.py), so a pageTitle here would be authored and ignored.
+    if "pageTitle" in topic:
+        errors.append("pageTitle is no longer read - the <title> comes from "
+                      "the notes page (scripts/serp_titles.py); delete it")
 
     for field in ("intro", "notesTeaser"):
         errors += _fragment_errors(field, topic[field], capitalised=True)
@@ -975,7 +979,8 @@ def render_page(topic, siblings=(), ppq=None):
       </main>"""
 
     return shell(
-        title=topic["pageTitle"],
+        title=serp_titles.for_notes_page(
+            topic["boardDir"], topic["slug"], serp_titles.PRACTICE),
         desc=topic["metaDescription"],
         url=url,
         css="/css/pages/quiz.css",

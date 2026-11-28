@@ -43,8 +43,10 @@ indexes say they test knowledge of the content (`render_board_index`).
    build.
 2. Copy the nearest sibling `<board-dir>/<spec>.json` (same board, adjacent
    spec code) and rewrite every field: `spec`, `slug` (must match the notes
-   slug), `title`, `shortTitle`, `pageTitle`, `metaDescription`, `intro`,
-   `notesTeaser`. Write 4–10 questions to the guide; `validate()` in
+   slug), `title`, `shortTitle`, `metaDescription`, `intro`, `notesTeaser`.
+   There is no `pageTitle`: since 2026-11-28 the `<title>` is derived from the
+   notes page by `scripts/serp_titles.py`, and `validate()` rejects the field.
+   Write 4–10 questions to the guide; `validate()` in
    `build_questions.py` rejects anything outside that range, a duplicated `id`,
    or an uneven answer spread. Question `id`s are `<board>-<spec-with-dashes>-qN`.
 3. **Re-solve every question cold from the stem alone**, then diff against

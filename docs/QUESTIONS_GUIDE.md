@@ -169,7 +169,7 @@ Each page loads exactly one of the two stylesheets. Never load both.
 | `slug` | string | **Byte-identical to the notes filename, without `.html`.** The generator checks the notes file exists. |
 | `title` | string | Full topic title, as on the notes page `h1`. |
 | `shortTitle` | string | Used in `h1`, buttons and links: `"Elasticities of Demand"`. |
-| `pageTitle` | string | `<title>`. Authored per topic, targeting a real search term. Ends `\| Economics Academy`. |
+| ~~`pageTitle`~~ | — | **Removed 2026-11-28; `validate()` rejects it.** The `<title>` is now derived, not authored: the notes page's display name, "Practice Questions", the board, and as much of "A-Level Economics \| Economics Academy" as fits 600px (`scripts/serp_titles.py`, `seo/24-generated-titles-proposal.md`). Rename a topic on its notes page and all three families follow. |
 | `metaDescription` | string | 140–160 characters. Natural, no keyword stuffing. |
 | `intro` | HTML fragment | One or two sentences under the `h1`. |
 | `notesTeaser` | HTML fragment | The sentence used in the end-of-notes block on the notes page. |
